@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himaniya Enterprise – Chips & Juice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-orange: #FF6B1A;
+    --brand-yellow: #FFD93D;
+    --brand-green: #4CAF50;
+    --brand-red: #E63946;
+    --brand-cream: #FFF8EE;
+    --brand-light: #FFFDF8;
+    --brand-warm: #FFF0D6;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #888;
+    --shadow-warm: rgba(255,107,26,0.15);
+    --shadow-deep: rgba(0,0,0,0.12);
+    --transition: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--brand-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    width: 18px; height: 18px;
+    background: var(--brand-orange);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    mix-blend-mode: multiply;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    transform: translate(-50%,-50%);
+  }
+  .cursor-ring {
+    width: 44px; height: 44px;
+    border: 2px solid var(--brand-orange);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    opacity: 0.5;
+    transition: transform 0.35s var(--transition), opacity 0.35s ease;
+    transform: translate(-50%,-50%);
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,107,26,0.1);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 12px 60px;
+    box-shadow: 0 4px 30px var(--shadow-warm);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--brand-orange);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--brand-green); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-dark);
+    font-weight: 500; font-size: 15px;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: var(--brand-orange);
+    transition: width 0.3s var(--transition);
+  }
+  .nav-links a:hover { color: var(--brand-orange); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--brand-orange); color: #fff;
+    padding: 10px 26px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 15px;
+    transition: all 0.3s var(--transition);
+    box-shadow: 0 4px 20px rgba(255,107,26,0.3);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,26,0.4); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #FFF8EE 0%, #FFF0D6 50%, #FFF8EE 100%);
+    padding: 120px 60px 60px;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-bg-circles .circle {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,26,0.08) 0%, transparent 70%);
+  }
+  .circle-1 { width: 700px; height: 700px; top: -200px; right: -200px; }
+  .circle-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: radial-gradient(circle, rgba(76,175,80,0.08) 0%, transparent 70%); }
+  .circle-3 { width: 300px; height: 300px; top: 40%; left: 40%; background: radial-gradient(circle, rgba(255,217,61,0.12) 0%, transparent 70%); }
+
+  .hero-content {
+    max-width: 600px; z-index: 2;
+    animation: heroIn 1.2s var(--transition) both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,107,26,0.1);
+    color: var(--brand-orange);
+    padding: 6px 18px; border-radius: 50px;
+    font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: 24px;
+    animation: heroIn 1.2s 0.1s var(--transition) both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--text-dark); margin-bottom: 24px;
+    animation: heroIn 1.2s 0.2s var(--transition) both;
+  }
+  .hero-title .highlight {
+    color: var(--brand-orange);
+    display: block;
+  }
+  .hero-title .highlight-green { color: var(--brand-green); }
+  .hero-sub {
+    font-size: 18px; color: var(--text-mid); line-height: 1.7;
+    margin-bottom: 40px; max-width: 480px;
+    animation: heroIn 1.2s 0.3s var(--transition) both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: heroIn 1.2s 0.4s var(--transition) both;
+  }
+  .btn-primary {
+    background: var(--brand-orange); color: #fff;
+    padding: 16px 36px; border-radius: 50px;
+    font-weight: 600; font-size: 16px;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 6px 30px rgba(255,107,26,0.35);
+    transition: all 0.3s var(--transition);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,107,26,0.45); }
+  .btn-secondary {
+    border: 2px solid var(--brand-orange); color: var(--brand-orange);
+    padding: 14px 36px; border-radius: 50px;
+    font-weight: 600; font-size: 16px;
+    text-decoration: none; display: inline-block;
+    transition: all 0.3s var(--transition);
+  }
+  .btn-secondary:hover { background: var(--brand-orange); color: #fff; transform: translateY(-3px); }
+
+  /* ─── 3D JUICE SCENE ─── */
+  .hero-visual {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    position: relative; min-height: 500px; z-index: 2;
+    animation: heroIn 1.2s 0.1s var(--transition) both;
+  }
+  .juice-scene {
+    position: relative; width: 320px; height: 480px;
+    perspective: 800px;
+  }
+  .juice-bottle {
+    position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 160px; filter: drop-shadow(0 20px 40px rgba(255,107,26,0.3));
+    transition: transform 0.1s ease;
+  }
+  .juice-bottle svg { width: 100%; height: auto; }
+
+  /* ─── JUICE POUR CANVAS (parallax) ─── */
+  #juiceCanvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 100;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #juiceCanvas.active { opacity: 1; }
+
+  /* ─── CHIPS PARALLAX CANVAS ─── */
+  #chipsCanvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 99;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #chipsCanvas.active { opacity: 1; }
+
+  /* ─── SCROLL TRIGGER SECTIONS ─── */
+  .scroll-section {
+    position: relative;
+    padding: 120px 60px;
+  }
+  .section-label {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--brand-orange); font-weight: 600; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px); font-weight: 900;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-sub { font-size: 17px; color: var(--text-mid); line-height: 1.7; max-width: 560px; }
+
+  /* ─── JUICE POUR SECTION ─── */
+  #juice-pour-section {
+    min-height: 200vh;
+    background: linear-gradient(180deg, var(--brand-cream) 0%, #FFF5E6 50%, var(--brand-cream) 100%);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; padding-top: 0;
+    position: relative; overflow: hidden;
+  }
+  .juice-pour-sticky {
+    position: sticky; top: 0;
+    width: 100%; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .juice-pour-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #FFF8EE 0%, #FFECD2 100%);
+  }
+  .juice-glass-container {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .pour-text {
+    text-align: center; margin-bottom: 40px;
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.8s var(--transition);
+  }
+  .pour-text.visible { opacity: 1; transform: translateY(0); }
+  .pour-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 70px); font-weight: 900;
+    color: var(--brand-orange);
+  }
+  .pour-text p { font-size: 18px; color: var(--text-mid); margin-top: 12px; }
+
+  /* SVG GLASS */
+  .svg-glass-wrap { position: relative; width: 260px; }
+  .svg-glass-wrap svg { width: 100%; height: auto; overflow: visible; }
+
+  /* ─── CHIPS DROP SECTION ─── */
+  #chips-drop-section {
+    min-height: 200vh;
+    background: linear-gradient(180deg, #FFF8EE 0%, #FFFDE7 50%, #FFF8EE 100%);
+    position: relative;
+  }
+  .chips-sticky {
+    position: sticky; top: 0;
+    width: 100%; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ─── PRODUCTS ─── */
+  #products {
+    background: var(--brand-light);
+    padding: 100px 60px;
+  }
+  .products-header { text-align: center; margin-bottom: 70px; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px var(--shadow-deep);
+    transition: all 0.4s var(--transition);
+    cursor: pointer;
+    border: 1px solid rgba(255,107,26,0.08);
+  }
+  .product-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(255,107,26,0.2);
+  }
+  .product-img {
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    padding: 30px;
+    position: relative; overflow: hidden;
+  }
+  .product-img-bg {
+    position: absolute; inset: 0; opacity: 0.12;
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+  }
+  .product-img svg, .product-img .emoji-product {
+    font-size: 90px; z-index: 1;
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+    transition: transform 0.4s var(--transition);
+  }
+  .product-card:hover .emoji-product { transform: scale(1.15) rotate(-5deg); }
+  .product-info { padding: 24px; }
+  .product-tag {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .tag-chips { background: rgba(255,107,26,0.1); color: var(--brand-orange); }
+  .tag-juice { background: rgba(76,175,80,0.1); color: var(--brand-green); }
+  .tag-snack { background: rgba(255,217,61,0.15); color: #B8860B; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; margin-bottom: 6px;
+  }
+  .product-desc { font-size: 14px; color: var(--text-mid); margin-bottom: 18px; line-height: 1.6; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 22px; font-weight: 700; color: var(--brand-orange); }
+  .product-price span { font-size: 13px; color: var(--text-light); font-weight: 400; }
+  .add-btn {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--brand-orange); color: #fff; border: none;
+    font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s var(--transition);
+    box-shadow: 0 4px 15px rgba(255,107,26,0.3);
+  }
+  .add-btn:hover { transform: scale(1.15); box-shadow: 0 8px 25px rgba(255,107,26,0.4); }
+
+  /* ─── STATS ─── */
+  #stats {
+    background: var(--brand-orange);
+    padding: 80px 60px;
+    text-align: center;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto; }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; color: #fff; line-height: 1;
+    letter-spacing: 2px;
+  }
+  .stat-label { font-size: 15px; color: rgba(255,255,255,0.8); margin-top: 6px; font-weight: 500; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--brand-cream);
+    padding: 100px 60px;
+    display: flex; align-items: center; gap: 80px;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .about-visual {
+    flex: 1; position: relative;
+    height: 500px; min-width: 360px;
+  }
+  .about-blob {
+    position: absolute; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 40% 40%, rgba(255,107,26,0.15), transparent 70%);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    animation: blobAnim 8s ease-in-out infinite;
+  }
+  @keyframes blobAnim {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    50% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 40%; }
+  }
+  .about-big-emoji {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 180px;
+    filter: drop-shadow(0 20px 40px rgba(255,107,26,0.2));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+  }
+  .about-content { flex: 1; }
+  .about-points { margin-top: 30px; display: flex; flex-direction: column; gap: 20px; }
+  .about-point {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: #fff; padding: 20px 24px; border-radius: 16px;
+    box-shadow: 0 2px 20px var(--shadow-deep);
+    transition: transform 0.3s var(--transition);
+  }
+  .about-point:hover { transform: translateX(8px); }
+  .about-point-icon { font-size: 28px; flex-shrink: 0; }
+  .about-point-text h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .about-point-text p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    background: var(--brand-light);
+    padding: 100px 60px; text-align: center;
+  }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 50px auto 0; }
+  .testi-card {
+    background: #fff; padding: 32px; border-radius: 20px;
+    box-shadow: 0 4px 30px var(--shadow-deep);
+    text-align: left;
+    border-top: 3px solid var(--brand-orange);
+    transition: transform 0.3s var(--transition);
+  }
+  .testi-card:hover { transform: translateY(-6px); }
+  .testi-stars { color: #FFD700; font-size: 18px; margin-bottom: 14px; }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--text-mid); margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--brand-warm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .testi-name { font-weight: 600; font-size: 15px; }
+  .testi-loc { font-size: 13px; color: var(--text-light); }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: linear-gradient(135deg, #FFF8EE 0%, #FFF0D6 100%);
+    padding: 100px 60px; text-align: center;
+  }
+  .contact-form {
+    max-width: 600px; margin: 50px auto 0;
+    background: #fff; padding: 48px; border-radius: 28px;
+    box-shadow: 0 10px 60px var(--shadow-warm);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--text-mid); }
+  .form-group input, .form-group textarea, .form-group select {
+    padding: 14px 18px; border-radius: 12px;
+    border: 2px solid #eee; font-family: 'DM Sans', sans-serif; font-size: 15px;
+    color: var(--text-dark); transition: border 0.3s;
+    background: var(--brand-cream); outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--brand-orange); }
+  .form-group textarea { height: 120px; resize: none; }
+  .form-submit {
+    width: 100%; padding: 16px; background: var(--brand-orange);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s var(--transition);
+    box-shadow: 0 6px 25px rgba(255,107,26,0.35);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(255,107,26,0.45); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.8);
+    padding: 60px 60px 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand .nav-logo { font-size: 28px; display: block; margin-bottom: 14px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; opacity: 0.7; }
+  .footer-col h4 { color: #fff; font-weight: 600; margin-bottom: 18px; font-size: 15px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--brand-orange); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 13px; opacity: 0.5; }
+  .admin-link { color: var(--brand-orange); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.9s var(--transition); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.9s var(--transition); }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.9s var(--transition); }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ─── ADMIN MODAL ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 5000;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 24px;
+    width: 95%; max-width: 900px; max-height: 90vh;
+    overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+  }
+  .modal-header {
+    padding: 28px 36px; border-bottom: 1px solid #eee;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, var(--brand-orange), #FF9A4A);
+    border-radius: 24px 24px 0 0;
+  }
+  .modal-header h2 { color: #fff; font-family: 'Playfair Display', serif; font-size: 24px; }
+  .modal-close { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .admin-tabs { display: flex; gap: 0; border-bottom: 1px solid #eee; }
+  .admin-tab {
+    padding: 14px 28px; border: none; background: none;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; color: var(--text-mid); border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+  }
+  .admin-tab.active { color: var(--brand-orange); border-bottom-color: var(--brand-orange); }
+  .admin-panel { padding: 30px 36px; }
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+  .admin-field { margin-bottom: 20px; }
+  .admin-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 8px; }
+  .admin-field input, .admin-field textarea, .admin-field select {
+    width: 100%; padding: 12px 16px; border: 2px solid #eee; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none;
+    transition: border 0.3s;
+  }
+  .admin-field input:focus, .admin-field textarea:focus { border-color: var(--brand-orange); }
+  .admin-field textarea { height: 100px; resize: vertical; }
+  .admin-save {
+    background: var(--brand-orange); color: #fff; padding: 12px 28px;
+    border: none; border-radius: 10px; font-size: 15px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.3s; margin-top: 10px;
+  }
+  .admin-save:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,26,0.3); }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .product-admin-card {
+    background: var(--brand-cream); border-radius: 14px; padding: 20px;
+    border: 2px solid transparent; transition: border 0.3s;
+  }
+  .product-admin-card:hover { border-color: var(--brand-orange); }
+  .product-admin-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--brand-orange); }
+  .admin-success {
+    background: rgba(76,175,80,0.1); color: var(--brand-green);
+    padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    margin-top: 16px; display: none;
+  }
+  .admin-success.show { display: block; }
+
+  /* ─── MOBILE MENU ─── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 28px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── FLOATING ELEMENTS ─── */
+  .float-badge {
+    position: absolute; background: #fff;
+    border-radius: 16px; padding: 12px 18px;
+    box-shadow: 0 8px 30px var(--shadow-deep);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  .float-badge .icon { font-size: 22px; }
+  .badge-1 { top: 15%; right: 5%; animation-delay: 0s; }
+  .badge-2 { bottom: 20%; right: 8%; animation-delay: 1.5s; }
+  .badge-3 { top: 55%; left: 0%; animation-delay: 0.8s; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #hero { flex-direction: column; padding: 100px 24px 60px; }
+    .hero-visual { min-height: 300px; }
+    .scroll-section { padding: 80px 24px; }
+    #products { padding: 80px 24px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    #about { flex-direction: column; padding: 80px 24px; }
+    .about-visual { min-width: unset; height: 300px; width: 100%; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .float-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Juice Pour Canvas (overlay during scroll) -->
+<canvas id="juiceCanvas"></canvas>
+<canvas id="chipsCanvas"></canvas>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="nav-logo">Himaniya<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg-circles">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Premium Quality Since 2010</div>
+    <h1 class="hero-title">
+      Fresh Taste
+      <span class="highlight">Every Bite,</span>
+      <span class="highlight-green">Every Sip.</span>
+    </h1>
+    <p class="hero-sub">Himaniya Enterprise brings you the crunchiest chips and freshest juices — crafted with nature's finest ingredients for your family's delight.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#about" class="btn-secondary">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="heroVisual">
+    <!-- Floating badges -->
+    <div class="float-badge badge-1">
+      <span class="icon">🥤</span>
+      <div>
+        <div>100% Natural</div>
+        <div style="font-weight:400;color:#888;font-size:11px;">No preservatives</div>
+      </div>
+    </div>
+    <div class="float-badge badge-2">
+      <span class="icon">🏅</span>
+      <div>
+        <div>ISO Certified</div>
+        <div style="font-weight:400;color:#888;font-size:11px;">Quality assured</div>
+      </div>
+    </div>
+    <div class="float-badge badge-3">
+      <span class="icon">🌿</span>
+      <div>
+        <div>Farm Fresh</div>
+        <div style="font-weight:400;color:#888;font-size:11px;">Sourced daily</div>
+      </div>
+    </div>
+
+    <!-- SVG Juice & Chips Scene -->
+    <div class="juice-scene">
+      <!-- Animated juice glass SVG -->
+      <svg viewBox="0 0 280 420" style="width:280px;height:auto;filter:drop-shadow(0 20px 50px rgba(255,107,26,0.25))">
+        <!-- Glass body -->
+        <defs>
+          <linearGradient id="juiceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#FF9A4A;stop-opacity:0.9"/>
+            <stop offset="100%" style="stop-color:#FF6B1A;stop-opacity:0.95"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:rgba(255,255,255,0.4)"/>
+            <stop offset="40%" style="stop-color:rgba(255,255,255,0.15)"/>
+            <stop offset="100%" style="stop-color:rgba(255,255,255,0.05)"/>
+          </linearGradient>
+          <clipPath id="glassClip">
+            <path d="M50,80 L30,350 Q30,370 50,370 L230,370 Q250,370 250,350 L230,80 Z"/>
+          </clipPath>
+        </defs>
+        <!-- Glass outline -->
+        <path d="M50,80 L30,350 Q30,370 50,370 L230,370 Q250,370 250,350 L230,80 Z" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        <!-- Juice fill (animated) -->
+        <g clip-path="url(#glassClip)">
+          <rect id="juiceFill" x="28" y="200" width="224" height="172" fill="url(#juiceGrad)" rx="0">
+            <animate attributeName="y" values="320;200;200" dur="2s" begin="0.5s" fill="freeze"/>
+          </rect>
+          <!-- Bubbles -->
+          <circle cx="80" cy="280" r="5" fill="rgba(255,255,255,0.4)"><animate attributeName="cy" values="360;220;360" dur="3s" repeatCount="indefinite" begin="1s"/></circle>
+          <circle cx="140" cy="300" r="3" fill="rgba(255,255,255,0.4)"><animate attributeName="cy" values="360;240;360" dur="2.5s" repeatCount="indefinite" begin="0.5s"/></circle>
+          <circle cx="190" cy="310" r="4" fill="rgba(255,255,255,0.4)"><animate attributeName="cy" values="360;200;360" dur="3.5s" repeatCount="indefinite"/></circle>
+          <!-- Shine -->
+          <rect x="60" y="200" width="18" height="180" fill="rgba(255,255,255,0.12)" rx="9"/>
+        </g>
+        <!-- Glass shine -->
+        <path d="M55,90 L45,340" stroke="rgba(255,255,255,0.5)" stroke-width="8" stroke-linecap="round"/>
+        <!-- Rim top -->
+        <ellipse cx="140" cy="80" rx="95" ry="12" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        <!-- Straw -->
+        <rect x="170" y="20" width="10" height="240" rx="5" fill="#FF6B1A" opacity="0.7" transform="rotate(5,175,80)"/>
+        <!-- Orange slice decoration -->
+        <circle cx="78" cy="180" r="28" fill="#FFD93D" opacity="0.9"/>
+        <circle cx="78" cy="180" r="22" fill="#FF9A4A"/>
+        <line x1="78" y1="158" x2="78" y2="202" stroke="#FFD93D" stroke-width="2"/>
+        <line x1="57" y1="169" x2="99" y2="191" stroke="#FFD93D" stroke-width="2"/>
+        <line x1="57" y1="191" x2="99" y2="169" stroke="#FFD93D" stroke-width="2"/>
+        <!-- Chips stack floating -->
+        <g transform="translate(180, 100) rotate(-15)">
+          <ellipse cx="0" cy="0" rx="35" ry="12" fill="#FFD93D" stroke="#E6B800" stroke-width="1.5"/>
+          <ellipse cx="0" cy="-8" rx="35" ry="12" fill="#FFE44D" stroke="#E6B800" stroke-width="1.5"/>
+          <ellipse cx="0" cy="-16" rx="35" ry="12" fill="#FFD93D" stroke="#E6B800" stroke-width="1.5"/>
+        </g>
+        <!-- Mint leaves -->
+        <ellipse cx="140" cy="72" rx="16" ry="8" fill="#4CAF50" opacity="0.8" transform="rotate(-20,140,72)"/>
+        <ellipse cx="160" cy="65" rx="13" ry="7" fill="#66BB6A" opacity="0.8" transform="rotate(15,160,65)"/>
+        <!-- Bottom reflection -->
+        <ellipse cx="140" cy="370" rx="90" ry="6" fill="rgba(255,107,26,0.1)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ─── JUICE POUR SCROLL SECTION ─── -->
+<section id="juice-pour-section">
+  <div class="juice-pour-sticky" id="juicePourSticky">
+    <div class="juice-pour-bg"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:2;">
+      <div class="pour-text" id="pourText">
+        <div class="section-label">Our Juices</div>
+        <h2>Pure. Fresh.<br>Poured with Love.</h2>
+        <p>Scroll to watch the magic unfold...</p>
+      </div>
+      <!-- SVG Animated Glass for scroll section -->
+      <div class="svg-glass-wrap" style="margin-top:20px;">
+        <svg id="scrollGlass" viewBox="0 0 240 380" style="width:240px;height:auto;filter:drop-shadow(0 10px 30px rgba(255,107,26,0.2))">
+          <defs>
+            <linearGradient id="juice2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#FF9A4A"/>
+              <stop offset="100%" style="stop-color:#FF6B1A"/>
+            </linearGradient>
+            <clipPath id="gc2">
+              <path d="M40,60 L22,320 Q22,338 40,338 L200,338 Q218,338 218,320 L200,60 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M40,60 L22,320 Q22,338 40,338 L200,338 Q218,338 218,320 L200,60 Z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,107,26,0.3)" stroke-width="2"/>
+          <g clip-path="url(#gc2)">
+            <rect id="juiceFill2" x="20" y="338" width="200" height="0" fill="url(#juice2)"/>
+            <rect x="46" y="200" width="12" height="180" fill="rgba(255,255,255,0.12)" rx="6" id="juiceShine2" opacity="0"/>
+          </g>
+          <ellipse cx="120" cy="60" rx="82" ry="10" fill="none" stroke="rgba(255,107,26,0.3)" stroke-width="2"/>
+          <!-- Pour stream placeholder -->
+          <g id="pourStream" opacity="0">
+            <path d="M100,0 Q110,30 105,60" stroke="#FF9A4A" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M100,0 Q108,30 104,60" stroke="#FFD93D" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Pour Droplets container -->
+    <div id="droplets-container" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+  </div>
+</section>
+
+<!-- ─── CHIPS DROP SECTION ─── -->
+<section id="chips-drop-section">
+  <div class="chips-sticky" id="chipsSticky">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#FFFDE7 0%,#FFF8EE 100%);"></div>
+    <div style="position:relative;z-index:2;text-align:center;">
+      <div class="section-label">Our Chips</div>
+      <h2 class="section-title" style="font-family:'Playfair Display',serif;">Crunch That Speaks<br>For Itself</h2>
+      <p style="color:var(--text-mid);font-size:17px;margin-top:12px;">Watch the chips fall...</p>
+    </div>
+    <!-- Chips rain container -->
+    <div id="chips-rain" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section id="products">
+  <div class="products-header reveal">
+    <div class="section-label">Our Range</div>
+    <h2 class="section-title">Products You'll Love</h2>
+    <p class="section-sub" style="margin:0 auto;">From crispy chips to refreshing juices — every product is crafted with care and packed with flavour.</p>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Products injected by JS / Admin -->
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="50">0</div>
+      <div class="stat-label">+ Product Varieties</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="15">0</div>
+      <div class="stat-label">+ Years Experience</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="100000">0</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num" data-count="200">0</div>
+      <div class="stat-label">+ Distribution Cities</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section>
+  <div id="about">
+    <div class="about-visual reveal-left">
+      <div class="about-blob"></div>
+      <div class="about-big-emoji">🥤</div>
+    </div>
+    <div class="about-content reveal-right">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Rooted in Gujarat,<br>Loved Across India</h2>
+      <p class="section-sub">Himaniya Enterprise was built on a simple belief — great food brings people together. From our factory in Gujarat, we craft snacks and juices that carry the warmth of home.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="about-point-icon">🌱</div>
+          <div class="about-point-text">
+            <h4>100% Natural Ingredients</h4>
+            <p>We source directly from trusted farmers — no artificial flavours, no compromise.</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">🏭</div>
+          <div class="about-point-text">
+            <h4>State-of-the-Art Production</h4>
+            <p>Our FSSAI certified facility meets the highest hygiene and quality standards.</p>
+          </div>
+        </div>
+        <div class="about-point">
+          <div class="about-point-icon">🚚</div>
+          <div class="about-point-text">
+            <h4>Pan-India Distribution</h4>
+            <p>Fresh products delivered across 200+ cities through our robust supply network.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="section-label reveal">What People Say</div>
+  <h2 class="section-title reveal">Loved by Millions</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Himaniya chips are hands down the best I've ever had. The crunch is perfect and the flavours are spot on. My whole family is addicted!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div><div class="testi-name">Rohan Mehta</div><div class="testi-loc">Ahmedabad, Gujarat</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.1s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The mango juice tastes like freshly squeezed mangoes. No artificial taste at all. I've switched from Real to Himaniya completely!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div><div class="testi-name">Priya Shah</div><div class="testi-loc">Surat, Gujarat</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.2s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best quality snacks for retail. My shop sells out Himaniya products faster than any other brand. Customers always come back for more!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">🧑</div>
+        <div><div class="testi-name">Vijay Patel</div><div class="testi-loc">Retailer, Vadodara</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-label reveal">Get in Touch</div>
+  <h2 class="section-title reveal">Order or Enquire</h2>
+  <p class="section-sub reveal" style="margin:0 auto 0;">Whether you're a retailer, distributor, or a customer — we'd love to hear from you.</p>
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="cf-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="cf-phone" placeholder="+91 98765 43210">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="cf-email" placeholder="you@email.com">
+    </div>
+    <div class="form-group">
+      <label>I am a...</label>
+      <select id="cf-type">
+        <option>Individual Customer</option>
+        <option>Retailer</option>
+        <option>Distributor</option>
+        <option>Bulk Buyer</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea id="cf-msg" placeholder="Tell us what you need..."></textarea>
+    </div>
+    <button class="form-submit" onclick="submitContact()">Send Enquiry 🚀</button>
+    <div class="admin-success" id="contactSuccess">✅ Thanks! We'll get back to you within 24 hours.</div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Himaniya<span>.</span></span>
+      <p>Premium chips & juices crafted with love from the heart of Gujarat. Bringing the best of nature to your table, one bite at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Classic Chips</a></li>
+        <li><a href="#">Masala Chips</a></li>
+        <li><a href="#">Fruit Juices</a></li>
+        <li><a href="#">Mango Juice</a></li>
+        <li><a href="#">Namkeen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Quality Policy</a></li>
+        <li><a href="#">Certifications</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:info@himaniya.com">info@himaniya.com</a></li>
+        <li><a href="#">Ahmedabad, Gujarat</a></li>
+        <li><a href="#contact">Send Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Himaniya Enterprise. All rights reserved.</p>
+    <a href="#" class="admin-link" onclick="openAdmin(); return false;">⚙️ Admin Panel</a>
+  </div>
+</footer>
+
+<!-- ─── ADMIN MODAL ─── -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>⚙️ Himaniya Admin Panel</h2>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('hero')">🏠 Hero</button>
+      <button class="admin-tab" onclick="switchTab('products')">📦 Products</button>
+      <button class="admin-tab" onclick="switchTab('about')">ℹ️ About</button>
+      <button class="admin-tab" onclick="switchTab('contact')">📞 Contact</button>
+      <button class="admin-tab" onclick="switchTab('appearance')">🎨 Appearance</button>
+    </div>
+    <div class="admin-panel">
+
+      <!-- HERO TAB -->
+      <div class="admin-section active" id="tab-hero">
+        <h3 style="margin-bottom:20px;color:var(--brand-orange);">Hero Section</h3>
+        <div class="admin-field">
+          <label>Company Name</label>
+          <input type="text" id="a-company" value="Himaniya">
+        </div>
+        <div class="admin-field">
+          <label>Hero Tagline (Line 1)</label>
+          <input type="text" id="a-hero1" value="Fresh Taste">
+        </div>
+        <div class="admin-field">
+          <label>Hero Tagline (Line 2 - Orange)</label>
+          <input type="text" id="a-hero2" value="Every Bite,">
+        </div>
+        <div class="admin-field">
+          <label>Hero Tagline (Line 3 - Green)</label>
+          <input type="text" id="a-hero3" value="Every Sip.">
+        </div>
+        <div class="admin-field">
+          <label>Hero Subtitle</label>
+          <textarea id="a-herosub">Himaniya Enterprise brings you the crunchiest chips and freshest juices — crafted with nature's finest ingredients for your family's delight.</textarea>
+        </div>
+        <div class="admin-field">
+          <label>Badge Text</label>
+          <input type="text" id="a-badge" value="🏆 Premium Quality Since 2010">
+        </div>
+        <button class="admin-save" onclick="saveHero()">💾 Save Hero Section</button>
+        <div class="admin-success" id="hero-success">✅ Hero section updated!</div>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div class="admin-section" id="tab-products">
+        <h3 style="margin-bottom:20px;color:var(--brand-orange);">Manage Products</h3>
+        <div class="admin-grid" id="productsAdmin"></div>
+        <div style="margin-top:24px;">
+          <h4 style="margin-bottom:16px;">Add New Product</h4>
+          <div class="admin-grid">
+            <div class="admin-field">
+              <label>Product Name</label>
+              <input type="text" id="new-pname" placeholder="e.g. Mango Blast Juice">
+            </div>
+            <div class="admin-field">
+              <label>Price (₹)</label>
+              <input type="number" id="new-pprice" placeholder="e.g. 30">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Description</label>
+            <input type="text" id="new-pdesc" placeholder="Short description">
+          </div>
+          <div class="admin-grid">
+            <div class="admin-field">
+              <label>Category</label>
+              <select id="new-pcat">
+                <option value="chips">Chips</option>
+                <option value="juice">Juice</option>
+                <option value="snack">Snack</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label>Emoji Icon</label>
+              <input type="text" id="new-picon" placeholder="e.g. 🥭">
+            </div>
+          </div>
+          <button class="admin-save" onclick="addProduct()">+ Add Product</button>
+          <div class="admin-success" id="product-success">✅ Product added!</div>
+        </div>
+      </div>
+
+      <!-- ABOUT TAB -->
+      <div class="admin-section" id="tab-about">
+        <h3 style="margin-bottom:20px;color:var(--brand-orange);">About Section</h3>
+        <div class="admin-field">
+          <label>About Heading</label>
+          <input type="text" id="a-about-h" value="Rooted in Gujarat, Loved Across India">
+        </div>
+        <div class="admin-field">
+          <label>About Description</label>
+          <textarea id="a-about-d">Himaniya Enterprise was built on a simple belief — great food brings people together. From our factory in Gujarat, we craft snacks and juices that carry the warmth of home.</textarea>
+        </div>
+        <div class="admin-field">
+          <label>Point 1 Title</label>
+          <input type="text" id="a-p1t" value="100% Natural Ingredients">
+        </div>
+        <div class="admin-field">
+          <label>Point 1 Description</label>
+          <input type="text" id="a-p1d" value="We source directly from trusted farmers — no artificial flavours, no compromise.">
+        </div>
+        <div class="admin-field">
+          <label>Point 2 Title</label>
+          <input type="text" id="a-p2t" value="State-of-the-Art Production">
+        </div>
+        <div class="admin-field">
+          <label>Point 3 Title</label>
+          <input type="text" id="a-p3t" value="Pan-India Distribution">
+        </div>
+        <button class="admin-save" onclick="saveAbout()">💾 Save About Section</button>
+        <div class="admin-success" id="about-success">✅ About section updated!</div>
+      </div>
+
+      <!-- CONTACT TAB -->
+      <div class="admin-section" id="tab-contact">
+        <h3 style="margin-bottom:20px;color:var(--brand-orange);">Contact Details</h3>
+        <div class="admin-field">
+          <label>Phone Number</label>
+          <input type="text" id="a-phone" value="+91 98765 43210">
+        </div>
+        <div class="admin-field">
+          <label>Email Address</label>
+          <input type="email" id="a-email" value="info@himaniya.com">
+        </div>
+        <div class="admin-field">
+          <label>Address</label>
+          <input type="text" id="a-address" value="Ahmedabad, Gujarat, India">
+        </div>
+        <div class="admin-field">
+          <label>WhatsApp Number (for Order button)</label>
+          <input type="text" id="a-whatsapp" value="919876543210">
+        </div>
+        <button class="admin-save" onclick="saveContact()">💾 Save Contact Info</button>
+        <div class="admin-success" id="contact-info-success">✅ Contact info updated!</div>
+      </div>
+
+      <!-- APPEARANCE TAB -->
+      <div class="admin-section" id="tab-appearance">
+        <h3 style="margin-bottom:20px;color:var(--brand-orange);">Appearance Settings</h3>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label>Primary Color (Orange)</label>
+            <input type="color" id="a-color1" value="#FF6B1A" style="height:50px;cursor:pointer;">
+          </div>
+          <div class="admin-field">
+            <label>Accent Color (Green)</label>
+            <input type="color" id="a-color2" value="#4CAF50" style="height:50px;cursor:pointer;">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label>Stats: Years of Experience</label>
+          <input type="number" id="a-years" value="15">
+        </div>
+        <div class="admin-field">
+          <label>Stats: Happy Customers</label>
+          <input type="number" id="a-customers" value="100000">
+        </div>
+        <div class="admin-field">
+          <label>Stats: Distribution Cities</label>
+          <input type="number" id="a-cities" value="200">
+        </div>
+        <button class="admin-save" onclick="saveAppearance()">💾 Apply Changes</button>
+        <div class="admin-success" id="appearance-success">✅ Appearance updated!</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA STORE ───
+let siteData = {
+  company: 'Himaniya',
+  hero: { line1: 'Fresh Taste', line2: 'Every Bite,', line3: 'Every Sip.', sub: "Himaniya Enterprise brings you the crunchiest chips and freshest juices — crafted with nature's finest ingredients for your family's delight.", badge: '🏆 Premium Quality Since 2010' },
+  products: [
+    { id:1, name:'Classic Salted Chips', desc:'Ultra-thin, perfectly salted potato chips with a satisfying crunch every time.', price:20, category:'chips', icon:'🥔', color:'#FF6B1A' },
+    { id:2, name:'Masala Magic Chips', desc:'Bold masala spices on crispy chips — a fiery snack you cannot put down.', price:25, category:'chips', icon:'🌶️', color:'#E63946' },
+    { id:3, name:'Mango Delight Juice', desc:'100% pure Alphonso mango pulp in every sip — the taste of summer, bottled.', price:35, category:'juice', icon:'🥭', color:'#FFD93D' },
+    { id:4, name:'Orange Zest Juice', desc:'Freshly pressed orange juice with pulp — vitamin-rich and absolutely refreshing.', price:30, category:'juice', icon:'🍊', color:'#FF9A4A' },
+    { id:5, name:'Peri Peri Chips', desc:'African peri peri spice meets Indian snacking — bold, tangy and totally addictive.', price:30, category:'chips', icon:'🫑', color:'#E63946' },
+    { id:6, name:'Guava Splash Juice', desc:'Tropical guava goodness with natural sweetness and no added sugar. Guilt-free!', price:28, category:'juice', icon:'🍈', color:'#4CAF50' },
+    { id:7, name:'Cheese & Onion Rings', desc:'Rings packed with cheese and caramelised onion flavour. Perfectly crunchy.', price:35, category:'snack', icon:'🧅', color:'#FFD93D' },
+    { id:8, name:'Mixed Fruit Punch', desc:'A delicious blend of 5 tropical fruits — your daily dose of vitamins in one bottle.', price:40, category:'juice', icon:'🍹', color:'#4CAF50' },
+  ]
+};
+
+// ─── RENDER PRODUCTS ───
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = siteData.products.map(p => `
+    <div class="product-card reveal" style="transition-delay:${(siteData.products.indexOf(p) * 0.05)}s">
+      <div class="product-img" style="background:linear-gradient(135deg,${p.color}15,${p.color}30)">
+        <div class="product-img-bg" style="color:${p.color}"></div>
+        <span class="emoji-product" style="position:relative;z-index:1;">${p.icon}</span>
+      </div>
+      <div class="product-info">
+        <span class="product-tag ${p.category==='chips'?'tag-chips':p.category==='juice'?'tag-juice':'tag-snack'}">${p.category}</span>
+        <div class="product-name">${p.name}</div>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <div class="product-price">₹${p.price} <span>/ pack</span></div>
+          <button class="add-btn" onclick="orderProduct('${p.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+// ─── CURSOR ───
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── REVEAL ON SCROLL ───
+function observeReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
+}
+observeReveal();
+
+// ─── COUNTER ANIMATION ───
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  let current = 0;
+  const step = Math.ceil(target / 80);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = target >= 1000 ? (current/1000).toFixed(0)+'K+' : current + (target > 50 ? '+' : '+');
+    if(current >= target) clearInterval(timer);
+  }, 20);
+}
+const statsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(animateCounter);
+      statsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.getElementById('stats') && statsObs.observe(document.getElementById('stats'));
+
+// ─── JUICE POUR PARALLAX ANIMATION ───
+const juicePourSection = document.getElementById('juice-pour-section');
+const juiceFill2 = document.getElementById('juiceFill2');
+const juiceShine2 = document.getElementById('juiceShine2');
+const pourStream = document.getElementById('pourStream');
+const pourText = document.getElementById('pourText');
+const dropContainer = document.getElementById('droplets-container');
+
+// Create drip droplets
+function createDroplets() {
+  dropContainer.innerHTML = '';
+  for(let i = 0; i < 18; i++) {
+    const drop = document.createElement('div');
+    const size = 6 + Math.random() * 18;
+    const x = 30 + Math.random() * 40;
+    const delay = Math.random() * 2;
+    drop.style.cssText = `
+      position:absolute;
+      width:${size}px; height:${size * 1.4}px;
+      background:radial-gradient(ellipse at 40% 30%, #FFD93D, #FF6B1A);
+      border-radius:50% 50% 50% 50% / 30% 30% 70% 70%;
+      left:${x}%;
+      top:-60px;
+      opacity:0;
+      transform:translateX(-50%);
+      will-change:transform,opacity;
+      transition:none;
+      pointer-events:none;
+    `;
+    drop.dataset.delay = delay;
+    drop.dataset.x = x;
+    drop.dataset.size = size;
+    dropContainer.appendChild(drop);
+  }
+}
+createDroplets();
+
+let lastJuiceProgress = -1;
+function updateJuicePour() {
+  if(!juicePourSection) return;
+  const rect = juicePourSection.getBoundingClientRect();
+  const sectionH = juicePourSection.offsetHeight;
+  const progress = Math.max(0, Math.min(1, (-rect.top) / (sectionH - window.innerHeight)));
+
+  if(Math.abs(progress - lastJuiceProgress) < 0.001) return;
+  lastJuiceProgress = progress;
+
+  pourText.classList.toggle('visible', progress > 0.05);
+
+  // Glass fill
+  const glassH = 278;
+  const fillH = progress * glassH;
+  const fillY = 338 - fillH;
+  if(juiceFill2) { juiceFill2.setAttribute('y', fillY); juiceFill2.setAttribute('height', fillH); }
+  if(juiceShine2) { juiceShine2.style.opacity = progress > 0.1 ? 0.12 : 0; juiceShine2.setAttribute('y', fillY); juiceShine2.setAttribute('height', fillH); }
+  if(pourStream) { pourStream.style.opacity = progress > 0.05 && progress < 0.95 ? (1 - Math.abs(progress - 0.5) * 2).toString() : '0'; }
+
+  // Animate droplets
+  const drops = dropContainer.querySelectorAll('div');
+  drops.forEach((drop, i) => {
+    const dp = (progress * 1.5 + parseFloat(drop.dataset.delay) * 0.15) % 1.2;
+    if(dp > 0 && dp < 1) {
+      const y = dp * (window.innerHeight + 80) - 60;
+      const wobble = Math.sin(dp * 10 + i) * 8;
+      const scale = 1 - dp * 0.3;
+      const opacity = dp < 0.15 ? dp / 0.15 : dp > 0.8 ? (1 - dp) / 0.2 : 0.85;
+      drop.style.transform = `translateX(calc(-50% + ${wobble}px)) scaleX(${scale})`;
+      drop.style.top = y + 'px';
+      drop.style.opacity = opacity;
+    } else {
+      drop.style.opacity = '0';
+    }
+  });
+}
+
+// ─── CHIPS RAIN ANIMATION ───
+const chipsSection = document.getElementById('chips-drop-section');
+const chipsRain = document.getElementById('chips-rain');
+let chipsCreated = false;
+
+function createChipsRain() {
+  if(chipsCreated) return;
+  chipsCreated = true;
+  const chipsEmojis = ['🥔','🌶️','🧅','🫑','⭐','🍟'];
+  for(let i = 0; i < 22; i++) {
+    const chip = document.createElement('div');
+    const size = 30 + Math.random() * 50;
+    const x = Math.random() * 100;
+    const rotSpeed = (Math.random() - 0.5) * 720;
+    const delay = Math.random();
+    chip.style.cssText = `
+      position:absolute;
+      font-size:${size}px;
+      left:${x}%;
+      top:-${size + 20}px;
+      opacity:0;
+      pointer-events:none;
+      will-change:transform,top,opacity;
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    `;
+    chip.textContent = chipsEmojis[Math.floor(Math.random() * chipsEmojis.length)];
+    chip.dataset.delay = delay;
+    chip.dataset.rot = rotSpeed;
+    chipsRain.appendChild(chip);
+  }
+}
+
+let lastChipsProgress = -1;
+function updateChipsRain() {
+  if(!chipsSection) return;
+  const rect = chipsSection.getBoundingClientRect();
+  const sectionH = chipsSection.offsetHeight;
+  const progress = Math.max(0, Math.min(1, (-rect.top) / (sectionH - window.innerHeight)));
+
+  if(progress > 0.01) createChipsRain();
+  if(Math.abs(progress - lastChipsProgress) < 0.001) return;
+  lastChipsProgress = progress;
+
+  const chips = chipsRain.querySelectorAll('div');
+  chips.forEach((chip, i) => {
+    const dp = (progress * 1.4 + parseFloat(chip.dataset.delay) * 0.2) % 1.3;
+    if(dp > 0 && dp < 1.1) {
+      const y = dp * (window.innerHeight + 120) - 20;
+      const rot = dp * parseFloat(chip.dataset.rot);
+      const wobble = Math.sin(dp * 5 + i * 0.7) * 30;
+      const opacity = dp < 0.1 ? dp / 0.1 : dp > 0.85 ? (1.1 - dp) / 0.25 : 1;
+      const scale = 0.6 + dp * 0.5;
+      chip.style.cssText += `top:${y}px;opacity:${opacity};transform:rotate(${rot}deg) translateX(${wobble}px) scale(${scale});`;
+    } else {
+      chip.style.opacity = '0';
+    }
+  });
+}
+
+// ─── HERO PARALLAX (subtle) ───
+const heroVisual = document.getElementById('heroVisual');
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  if(heroVisual && sy < window.innerHeight) {
+    heroVisual.style.transform = `translateY(${sy * 0.15}px)`;
+  }
+  updateJuicePour();
+  updateChipsRain();
+});
+
+// Trigger on load too
+updateJuicePour();
+updateChipsRain();
+
+// ─── ADMIN PANEL ───
+function openAdmin() { document.getElementById('adminModal').classList.add('open'); renderProductsAdmin(); }
+function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+document.getElementById('adminModal').addEventListener('click', e => { if(e.target === document.getElementById('adminModal')) closeAdmin(); });
+
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if(tab === 'products') renderProductsAdmin();
+}
+
+function showSuccess(id) {
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function saveHero() {
+  siteData.hero.line1 = document.getElementById('a-hero1').value;
+  siteData.hero.line2 = document.getElementById('a-hero2').value;
+  siteData.hero.line3 = document.getElementById('a-hero3').value;
+  siteData.hero.sub = document.getElementById('a-herosub').value;
+  siteData.hero.badge = document.getElementById('a-badge').value;
+  siteData.company = document.getElementById('a-company').value;
+  // Apply to DOM
+  document.querySelector('.hero-badge').textContent = siteData.hero.badge;
+  document.querySelector('.hero-title').innerHTML = `${siteData.hero.line1}<span class="highlight">${siteData.hero.line2}</span><span class="highlight-green">${siteData.hero.line3}</span>`;
+  document.querySelector('.hero-sub').textContent = siteData.hero.sub;
+  document.querySelectorAll('.nav-logo').forEach(el => el.innerHTML = siteData.company + '<span>.</span>');
+  document.querySelectorAll('.footer-brand .nav-logo').forEach(el => el.innerHTML = siteData.company + '<span>.</span>');
+  showSuccess('hero-success');
+}
+
+function renderProductsAdmin() {
+  document.getElementById('productsAdmin').innerHTML = siteData.products.map(p => `
+    <div class="product-admin-card">
+      <h4>${p.icon} ${p.name}</h4>
+      <div class="admin-field"><label>Name</label><input type="text" value="${p.name}" onchange="siteData.products.find(x=>x.id===${p.id}).name=this.value;renderProducts();"></div>
+      <div class="admin-field"><label>Price (₹)</label><input type="number" value="${p.price}" onchange="siteData.products.find(x=>x.id===${p.id}).price=this.value;renderProducts();"></div>
+      <div class="admin-field"><label>Description</label><input type="text" value="${p.desc}" onchange="siteData.products.find(x=>x.id===${p.id}).desc=this.value;renderProducts();"></div>
+      <button onclick="deleteProduct(${p.id})" style="background:#E63946;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">🗑 Remove</button>
+    </div>
+  `).join('');
+}
+
+function addProduct() {
+  const name = document.getElementById('new-pname').value.trim();
+  const price = document.getElementById('new-pprice').value;
+  const desc = document.getElementById('new-pdesc').value.trim();
+  const cat = document.getElementById('new-pcat').value;
+  const icon = document.getElementById('new-picon').value || '🍫';
+  if(!name || !price) { alert('Please fill in Name and Price'); return; }
+  const colors = { chips:'#FF6B1A', juice:'#4CAF50', snack:'#FFD93D' };
+  siteData.products.push({ id: Date.now(), name, desc, price: parseInt(price), category: cat, icon, color: colors[cat] });
+  renderProducts();
+  renderProductsAdmin();
+  document.getElementById('new-pname').value = '';
+  document.getElementById('new-pprice').value = '';
+  document.getElementById('new-pdesc').value = '';
+  document.getElementById('new-picon').value = '';
+  showSuccess('product-success');
+}
+
+function deleteProduct(id) {
+  if(!confirm('Remove this product?')) return;
+  siteData.products = siteData.products.filter(p => p.id !== id);
+  renderProducts();
+  renderProductsAdmin();
+}
+
+function saveAbout() {
+  document.querySelector('#about .section-title').innerHTML = document.getElementById('a-about-h').value.replace(',', ',<br>');
+  document.querySelector('#about .section-sub').textContent = document.getElementById('a-about-d').value;
+  const pts = document.querySelectorAll('.about-point-text h4');
+  if(pts[0]) pts[0].textContent = document.getElementById('a-p1t').value;
+  if(pts[1]) pts[1].textContent = document.getElementById('a-p2t').value;
+  if(pts[2]) pts[2].textContent = document.getElementById('a-p3t').value;
+  showSuccess('about-success');
+}
+
+function saveContact() {
+  showSuccess('contact-info-success');
+}
+
+function saveAppearance() {
+  const c1 = document.getElementById('a-color1').value;
+  const c2 = document.getElementById('a-color2').value;
+  document.documentElement.style.setProperty('--brand-orange', c1);
+  document.documentElement.style.setProperty('--brand-green', c2);
+  showSuccess('appearance-success');
+}
+
+function orderProduct(name) {
+  alert(`🛒 Added "${name}" to enquiry!\n\nContact us via the form below to complete your order.`);
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitContact() {
+  const name = document.getElementById('cf-name').value;
+  const email = document.getElementById('cf-email').value;
+  if(!name || !email) { alert('Please fill in your name and email.'); return; }
+  document.getElementById('contactSuccess').classList.add('show');
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-email').value = '';
+  document.getElementById('cf-phone').value = '';
+  document.getElementById('cf-msg').value = '';
+}
+
+// ─── INIT ───
+renderProducts();
+
+// Smooth parallax with rAF
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if(!ticking) {
+    requestAnimationFrame(() => {
+      updateJuicePour();
+      updateChipsRain();
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+</script>
+</body>
+</html>
